@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Intermediate HTML/CSS/JS Demo</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Task<span>Flow</span></a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#tasks" class="nav-link">Task Manager</a></li>
+          <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Organize • Focus • Achieve</p>
+        <h1>Manage your day with <span class="highlight">TaskFlow</span></h1>
+        <p class="hero-sub">A clean, fast, distraction-free task manager built with vanilla HTML, CSS and JavaScript — no frameworks, no fuss.</p>
+        <div class="hero-btns">
+          <a href="#tasks" class="btn btn-primary">Get Started</a>
+          <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statTasks">0</strong><span>Tasks Created</span></div>
+          <div><strong id="statDone">0</strong><span>Completed</span></div>
+          <div><strong>100%</strong><span>Client-side</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="floating-card card-1">✅ Design homepage</div>
+        <div class="floating-card card-2">📅 Team meeting @3pm</div>
+        <div class="floating-card card-3">🚀 Ship v1.0</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title reveal">Why you'll love it</h2>
+      <p class="section-sub reveal">A handful of small features that add up to a smooth workflow.</p>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast &amp; Lightweight</h3>
+          <p>No build tools, no dependencies — just clean code that loads instantly.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">💾</div>
+          <h3>Auto-Saved</h3>
+          <p>Your tasks are saved to local storage automatically as you work.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🌗</div>
+          <h3>Dark Mode</h3>
+          <p>Switch between light and dark themes with a single click.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔍</div>
+          <h3>Smart Filters</h3>
+          <p>Quickly filter tasks by status: all, active, or completed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tasks" class="task-section">
+    <div class="container">
+      <h2 class="section-title reveal">Your Task Board</h2>
+      <p class="section-sub reveal">Add, complete, and filter tasks — everything persists in your browser.</p>
+
+      <div class="task-app reveal">
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What do you need to do?" autocomplete="off" required>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+        <p class="form-error" id="taskError"></p>
+
+        <div class="task-toolbar">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+          <button id="clearCompleted" class="btn-link">Clear Completed</button>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <p id="emptyState" class="empty-state">No tasks yet — add one above to get started 🎯</p>
+      </div>
+    </div>
+  </section>
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal">What people say</h2>
+
+      <div class="carousel reveal">
+        <button class="carousel-btn prev" id="prevBtn" aria-label="Previous">&#10094;</button>
+
+        <div class="carousel-track-wrap">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="testimonial-slide">
+              <p>"TaskFlow keeps me organized without getting in my way. It's exactly the simple tool I needed."</p>
+              <strong>— Asha R., Product Designer</strong>
+            </div>
+            <div class="testimonial-slide">
+              <p>"I love that everything saves automatically. I closed my laptop mid-task and it was all still there."</p>
+              <strong>— Marco D., Freelance Developer</strong>
+            </div>
+            <div class="testimonial-slide">
+              <p>"Clean, fast, and the dark mode is gorgeous. This is how a to-do app should feel."</p>
+              <strong>— Priya S., Student</strong>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next" id="nextBtn" aria-label="Next">&#10095;</button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get in touch</h2>
+      <p class="section-sub reveal">Have feedback or a feature request? Send a message.</p>
+
+      <form id="contactForm" class="contact-form reveal" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
+            <span class="error-msg" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <span class="error-msg" id="emailError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <span class="error-msg" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-success" id="formSuccess">✅ Thanks! Your message has been sent (demo only).</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> TaskFlow. Built for learning intermediate HTML, CSS &amp; JS.</p>
+      <button id="backToTop" class="btn-link">Back to top ↑</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
